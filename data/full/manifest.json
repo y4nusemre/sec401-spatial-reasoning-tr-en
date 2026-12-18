@@ -1,0 +1,29 @@
+{
+  "split": "full",
+  "seed": 1042,
+  "verification": {
+    "total_cases": 64,
+    "label_counts": {
+      "N": 8,
+      "S": 8,
+      "E": 8,
+      "W": 8,
+      "NE": 8,
+      "NW": 8,
+      "SE": 8,
+      "SW": 8
+    },
+    "hop_counts": {
+      "3": 24,
+      "4": 24,
+      "5": 16
+    },
+    "verified": true
+  },
+  "files": {
+    "base_cases.json": "26246e36f45bc436fd0a8f1b4cd3e752e7c99678d54ab149515b0f2b6b1e2190",
+    "en_standard.jsonl": "592c21003551d0aa2defc61387201befcf3d5906d1f6ae80f8df799561624266",
+    "tr_standard.jsonl": "012f8d06445dd7514b451ec76229cab863ba34d4a1801b782704e142c254c954",
+    "tr_distractor.jsonl": "be293c4253a2ec6da15d2938ecbe5e7418a6da659fbea53164826961bf5a1670"
+  }
+}

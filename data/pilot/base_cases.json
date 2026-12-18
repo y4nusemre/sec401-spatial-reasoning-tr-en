@@ -1,0 +1,743 @@
+[
+  {
+    "case_id": "pilot_001",
+    "split": "pilot",
+    "num_hops": 3,
+    "entities": [
+      "Seda",
+      "Zeynep",
+      "Bora",
+      "Ayşe"
+    ],
+    "coordinates": {
+      "Seda": [
+        0,
+        0
+      ],
+      "Zeynep": [
+        -1,
+        1
+      ],
+      "Bora": [
+        0,
+        2
+      ],
+      "Ayşe": [
+        0,
+        3
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Zeynep",
+        "reference": "Seda",
+        "direction": "NW",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Zeynep",
+        "direction": "NE",
+        "distance": 1
+      },
+      {
+        "subject": "Ayşe",
+        "reference": "Bora",
+        "direction": "N",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Ayşe",
+      "Seda"
+    ],
+    "distractors": [
+      {
+        "subject": "Ali",
+        "reference": "Mert",
+        "direction": "NE",
+        "distance": 1
+      },
+      {
+        "subject": "Ece",
+        "reference": "Ali",
+        "direction": "SW",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Mert",
+      "Ali",
+      "Ece"
+    ],
+    "distractor_positions": [
+      2,
+      4
+    ],
+    "ground_truth": {
+      "code": "N",
+      "en": "north",
+      "tr": "kuzey",
+      "dx": 0,
+      "dy": 3
+    }
+  },
+  {
+    "case_id": "pilot_002",
+    "split": "pilot",
+    "num_hops": 4,
+    "entities": [
+      "Ece",
+      "Can",
+      "Deniz",
+      "Bora",
+      "Seda"
+    ],
+    "coordinates": {
+      "Ece": [
+        0,
+        0
+      ],
+      "Can": [
+        -1,
+        -1
+      ],
+      "Deniz": [
+        0,
+        -2
+      ],
+      "Bora": [
+        -1,
+        -3
+      ],
+      "Seda": [
+        0,
+        -3
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Can",
+        "reference": "Ece",
+        "direction": "SW",
+        "distance": 1
+      },
+      {
+        "subject": "Deniz",
+        "reference": "Can",
+        "direction": "SE",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Deniz",
+        "direction": "SW",
+        "distance": 1
+      },
+      {
+        "subject": "Seda",
+        "reference": "Bora",
+        "direction": "E",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Seda",
+      "Ece"
+    ],
+    "distractors": [
+      {
+        "subject": "Zeynep",
+        "reference": "Kaan",
+        "direction": "SE",
+        "distance": 1
+      },
+      {
+        "subject": "Elif",
+        "reference": "Zeynep",
+        "direction": "E",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Kaan",
+      "Zeynep",
+      "Elif"
+    ],
+    "distractor_positions": [
+      1,
+      5
+    ],
+    "ground_truth": {
+      "code": "S",
+      "en": "south",
+      "tr": "güney",
+      "dx": 0,
+      "dy": -3
+    }
+  },
+  {
+    "case_id": "pilot_003",
+    "split": "pilot",
+    "num_hops": 5,
+    "entities": [
+      "Zeynep",
+      "Ali",
+      "Ece",
+      "Bora",
+      "Can",
+      "Elif"
+    ],
+    "coordinates": {
+      "Zeynep": [
+        0,
+        0
+      ],
+      "Ali": [
+        -1,
+        1
+      ],
+      "Ece": [
+        -1,
+        0
+      ],
+      "Bora": [
+        0,
+        1
+      ],
+      "Can": [
+        1,
+        0
+      ],
+      "Elif": [
+        2,
+        0
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Ali",
+        "reference": "Zeynep",
+        "direction": "NW",
+        "distance": 1
+      },
+      {
+        "subject": "Ece",
+        "reference": "Ali",
+        "direction": "S",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Ece",
+        "direction": "NE",
+        "distance": 1
+      },
+      {
+        "subject": "Can",
+        "reference": "Bora",
+        "direction": "SE",
+        "distance": 1
+      },
+      {
+        "subject": "Elif",
+        "reference": "Can",
+        "direction": "E",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Elif",
+      "Zeynep"
+    ],
+    "distractors": [
+      {
+        "subject": "Seda",
+        "reference": "Okan",
+        "direction": "E",
+        "distance": 1
+      },
+      {
+        "subject": "Ayşe",
+        "reference": "Seda",
+        "direction": "W",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Okan",
+      "Seda",
+      "Ayşe"
+    ],
+    "distractor_positions": [
+      1,
+      6
+    ],
+    "ground_truth": {
+      "code": "E",
+      "en": "east",
+      "tr": "doğu",
+      "dx": 2,
+      "dy": 0
+    }
+  },
+  {
+    "case_id": "pilot_004",
+    "split": "pilot",
+    "num_hops": 3,
+    "entities": [
+      "Elif",
+      "Ayşe",
+      "Mert",
+      "Bora"
+    ],
+    "coordinates": {
+      "Elif": [
+        0,
+        0
+      ],
+      "Ayşe": [
+        0,
+        -1
+      ],
+      "Mert": [
+        -1,
+        -1
+      ],
+      "Bora": [
+        -1,
+        0
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Ayşe",
+        "reference": "Elif",
+        "direction": "S",
+        "distance": 1
+      },
+      {
+        "subject": "Mert",
+        "reference": "Ayşe",
+        "direction": "W",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Mert",
+        "direction": "N",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Bora",
+      "Elif"
+    ],
+    "distractors": [
+      {
+        "subject": "Can",
+        "reference": "Kaan",
+        "direction": "NW",
+        "distance": 1
+      },
+      {
+        "subject": "Okan",
+        "reference": "Can",
+        "direction": "S",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Kaan",
+      "Can",
+      "Okan"
+    ],
+    "distractor_positions": [
+      2,
+      3
+    ],
+    "ground_truth": {
+      "code": "W",
+      "en": "west",
+      "tr": "batı",
+      "dx": -1,
+      "dy": 0
+    }
+  },
+  {
+    "case_id": "pilot_005",
+    "split": "pilot",
+    "num_hops": 4,
+    "entities": [
+      "Can",
+      "Ali",
+      "Ece",
+      "Kaan",
+      "Okan"
+    ],
+    "coordinates": {
+      "Can": [
+        0,
+        0
+      ],
+      "Ali": [
+        0,
+        1
+      ],
+      "Ece": [
+        -1,
+        2
+      ],
+      "Kaan": [
+        0,
+        2
+      ],
+      "Okan": [
+        1,
+        1
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Ali",
+        "reference": "Can",
+        "direction": "N",
+        "distance": 1
+      },
+      {
+        "subject": "Ece",
+        "reference": "Ali",
+        "direction": "NW",
+        "distance": 1
+      },
+      {
+        "subject": "Kaan",
+        "reference": "Ece",
+        "direction": "E",
+        "distance": 1
+      },
+      {
+        "subject": "Okan",
+        "reference": "Kaan",
+        "direction": "SE",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Okan",
+      "Can"
+    ],
+    "distractors": [
+      {
+        "subject": "Ayşe",
+        "reference": "Seda",
+        "direction": "S",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Ayşe",
+        "direction": "W",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Seda",
+      "Ayşe",
+      "Bora"
+    ],
+    "distractor_positions": [
+      3,
+      4
+    ],
+    "ground_truth": {
+      "code": "NE",
+      "en": "northeast",
+      "tr": "kuzeydoğu",
+      "dx": 1,
+      "dy": 1
+    }
+  },
+  {
+    "case_id": "pilot_006",
+    "split": "pilot",
+    "num_hops": 5,
+    "entities": [
+      "Mert",
+      "Kaan",
+      "Ece",
+      "Ayşe",
+      "Elif",
+      "Can"
+    ],
+    "coordinates": {
+      "Mert": [
+        0,
+        0
+      ],
+      "Kaan": [
+        1,
+        1
+      ],
+      "Ece": [
+        0,
+        1
+      ],
+      "Ayşe": [
+        -1,
+        1
+      ],
+      "Elif": [
+        -1,
+        2
+      ],
+      "Can": [
+        -2,
+        2
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Kaan",
+        "reference": "Mert",
+        "direction": "NE",
+        "distance": 1
+      },
+      {
+        "subject": "Ece",
+        "reference": "Kaan",
+        "direction": "W",
+        "distance": 1
+      },
+      {
+        "subject": "Ayşe",
+        "reference": "Ece",
+        "direction": "W",
+        "distance": 1
+      },
+      {
+        "subject": "Elif",
+        "reference": "Ayşe",
+        "direction": "N",
+        "distance": 1
+      },
+      {
+        "subject": "Can",
+        "reference": "Elif",
+        "direction": "W",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Can",
+      "Mert"
+    ],
+    "distractors": [
+      {
+        "subject": "Zeynep",
+        "reference": "Okan",
+        "direction": "NW",
+        "distance": 1
+      },
+      {
+        "subject": "Deniz",
+        "reference": "Zeynep",
+        "direction": "N",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Okan",
+      "Zeynep",
+      "Deniz"
+    ],
+    "distractor_positions": [
+      0,
+      2
+    ],
+    "ground_truth": {
+      "code": "NW",
+      "en": "northwest",
+      "tr": "kuzeybatı",
+      "dx": -2,
+      "dy": 2
+    }
+  },
+  {
+    "case_id": "pilot_007",
+    "split": "pilot",
+    "num_hops": 3,
+    "entities": [
+      "Ali",
+      "Mert",
+      "Kaan",
+      "Okan"
+    ],
+    "coordinates": {
+      "Ali": [
+        0,
+        0
+      ],
+      "Mert": [
+        1,
+        1
+      ],
+      "Kaan": [
+        2,
+        0
+      ],
+      "Okan": [
+        1,
+        -1
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Mert",
+        "reference": "Ali",
+        "direction": "NE",
+        "distance": 1
+      },
+      {
+        "subject": "Kaan",
+        "reference": "Mert",
+        "direction": "SE",
+        "distance": 1
+      },
+      {
+        "subject": "Okan",
+        "reference": "Kaan",
+        "direction": "SW",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Okan",
+      "Ali"
+    ],
+    "distractors": [
+      {
+        "subject": "Bora",
+        "reference": "Can",
+        "direction": "E",
+        "distance": 1
+      },
+      {
+        "subject": "Deniz",
+        "reference": "Bora",
+        "direction": "NW",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Can",
+      "Bora",
+      "Deniz"
+    ],
+    "distractor_positions": [
+      0,
+      4
+    ],
+    "ground_truth": {
+      "code": "SE",
+      "en": "southeast",
+      "tr": "güneydoğu",
+      "dx": 1,
+      "dy": -1
+    }
+  },
+  {
+    "case_id": "pilot_008",
+    "split": "pilot",
+    "num_hops": 4,
+    "entities": [
+      "Mert",
+      "Deniz",
+      "Elif",
+      "Bora",
+      "Can"
+    ],
+    "coordinates": {
+      "Mert": [
+        0,
+        0
+      ],
+      "Deniz": [
+        -1,
+        -1
+      ],
+      "Elif": [
+        -2,
+        -1
+      ],
+      "Bora": [
+        -3,
+        -2
+      ],
+      "Can": [
+        -2,
+        -2
+      ]
+    },
+    "relation_chain": [
+      {
+        "subject": "Deniz",
+        "reference": "Mert",
+        "direction": "SW",
+        "distance": 1
+      },
+      {
+        "subject": "Elif",
+        "reference": "Deniz",
+        "direction": "W",
+        "distance": 1
+      },
+      {
+        "subject": "Bora",
+        "reference": "Elif",
+        "direction": "SW",
+        "distance": 1
+      },
+      {
+        "subject": "Can",
+        "reference": "Bora",
+        "direction": "E",
+        "distance": 1
+      }
+    ],
+    "query_pair": [
+      "Can",
+      "Mert"
+    ],
+    "distractors": [
+      {
+        "subject": "Ali",
+        "reference": "Seda",
+        "direction": "SE",
+        "distance": 1
+      },
+      {
+        "subject": "Zeynep",
+        "reference": "Ali",
+        "direction": "E",
+        "distance": 1
+      }
+    ],
+    "distractor_entities": [
+      "Seda",
+      "Ali",
+      "Zeynep"
+    ],
+    "distractor_positions": [
+      2,
+      4
+    ],
+    "ground_truth": {
+      "code": "SW",
+      "en": "southwest",
+      "tr": "güneybatı",
+      "dx": -2,
+      "dy": -2
+    }
+  }
+]

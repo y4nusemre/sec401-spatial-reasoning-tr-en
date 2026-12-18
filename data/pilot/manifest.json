@@ -1,0 +1,29 @@
+{
+  "split": "pilot",
+  "seed": 42,
+  "verification": {
+    "total_cases": 8,
+    "label_counts": {
+      "N": 1,
+      "S": 1,
+      "E": 1,
+      "W": 1,
+      "NE": 1,
+      "NW": 1,
+      "SE": 1,
+      "SW": 1
+    },
+    "hop_counts": {
+      "3": 3,
+      "4": 3,
+      "5": 2
+    },
+    "verified": true
+  },
+  "files": {
+    "base_cases.json": "86fe52cdf6f8633dc5dd285b3f1f0536b74f49d9ad424b88fd14f4a552ffa46f",
+    "en_standard.jsonl": "1704373a0cfa092caaf728fc653fc61fe89170d7e65395a5ddbf5e6747e936a3",
+    "tr_standard.jsonl": "1519da27dc62291ddba31f5dffc65f9d7e855efd1235d09c0b5f3a92c683b8a5",
+    "tr_distractor.jsonl": "d4596c8ff89b59d735e29dd90d0d3954194505f6d66833ddea08c3eb117da698"
+  }
+}

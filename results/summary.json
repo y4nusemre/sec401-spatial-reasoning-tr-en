@@ -1,0 +1,515 @@
+{
+  "models": {
+    "cosmos-turkish-llama-8b-dpo": "cosmos-turkish-llama-8b-dpo",
+    "gemini-3.1-flash-lite": "gemini-3.1-flash-lite"
+  },
+  "metrics_table": [
+    {
+      "model_slug": "cosmos-turkish-llama-8b-dpo",
+      "model": "cosmos-turkish-llama-8b-dpo",
+      "condition": "en_standard",
+      "correct": 16,
+      "total": 64,
+      "accuracy_pct": 25.0,
+      "invalid_count": 4,
+      "invalid_pct": 6.25,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 1,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 12.5
+        },
+        "S": {
+          "correct": 2,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 25.0
+        },
+        "E": {
+          "correct": 3,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 37.5
+        },
+        "W": {
+          "correct": 2,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 25.0
+        },
+        "NE": {
+          "correct": 3,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 37.5
+        },
+        "NW": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 0.0
+        },
+        "SE": {
+          "correct": 3,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 37.5
+        },
+        "SW": {
+          "correct": 2,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 25.0
+        }
+      }
+    },
+    {
+      "model_slug": "cosmos-turkish-llama-8b-dpo",
+      "model": "cosmos-turkish-llama-8b-dpo",
+      "condition": "tr_standard",
+      "correct": 11,
+      "total": 64,
+      "accuracy_pct": 17.19,
+      "invalid_count": 3,
+      "invalid_pct": 4.69,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 0.0
+        },
+        "S": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 0.0
+        },
+        "E": {
+          "correct": 1,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 12.5
+        },
+        "W": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 0.0
+        },
+        "NE": {
+          "correct": 3,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 37.5
+        },
+        "NW": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 0.0
+        },
+        "SE": {
+          "correct": 5,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 62.5
+        },
+        "SW": {
+          "correct": 2,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 25.0
+        }
+      }
+    },
+    {
+      "model_slug": "cosmos-turkish-llama-8b-dpo",
+      "model": "cosmos-turkish-llama-8b-dpo",
+      "condition": "tr_distractor",
+      "correct": 8,
+      "total": 64,
+      "accuracy_pct": 12.5,
+      "invalid_count": 3,
+      "invalid_pct": 4.69,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 0.0
+        },
+        "S": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 0.0
+        },
+        "E": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 0.0
+        },
+        "W": {
+          "correct": 0,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 0.0
+        },
+        "NE": {
+          "correct": 2,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 25.0
+        },
+        "NW": {
+          "correct": 1,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 12.5
+        },
+        "SE": {
+          "correct": 4,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 50.0
+        },
+        "SW": {
+          "correct": 1,
+          "total": 8,
+          "invalid": 1,
+          "accuracy_pct": 12.5
+        }
+      }
+    },
+    {
+      "model_slug": "gemini-3.1-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "condition": "en_standard",
+      "correct": 63,
+      "total": 64,
+      "accuracy_pct": 98.44,
+      "invalid_count": 0,
+      "invalid_pct": 0.0,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 7,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 87.5
+        },
+        "S": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "E": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "W": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "NE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "NW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    {
+      "model_slug": "gemini-3.1-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "condition": "tr_standard",
+      "correct": 59,
+      "total": 64,
+      "accuracy_pct": 92.19,
+      "invalid_count": 0,
+      "invalid_pct": 0.0,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 6,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 75.0
+        },
+        "S": {
+          "correct": 7,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 87.5
+        },
+        "E": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "W": {
+          "correct": 6,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 75.0
+        },
+        "NE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "NW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    {
+      "model_slug": "gemini-3.1-flash-lite",
+      "model": "gemini-3.1-flash-lite",
+      "condition": "tr_distractor",
+      "correct": 63,
+      "total": 64,
+      "accuracy_pct": 98.44,
+      "invalid_count": 0,
+      "invalid_pct": 0.0,
+      "majority_baseline_pct": 12.5,
+      "per_label": {
+        "N": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "S": {
+          "correct": 7,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 87.5
+        },
+        "E": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "W": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "NE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "NW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SE": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        },
+        "SW": {
+          "correct": 8,
+          "total": 8,
+          "invalid": 0,
+          "accuracy_pct": 100.0
+        }
+      }
+    }
+  ],
+  "paired_transitions": {
+    "cosmos-turkish-llama-8b-dpo": {
+      "en_vs_tr": {
+        "n_paired": 64,
+        "c_to_c": 5,
+        "i_to_i": 42,
+        "c_to_i": {
+          "count": 11,
+          "case_ids": [
+            "full_001",
+            "full_010",
+            "full_014",
+            "full_016",
+            "full_025",
+            "full_039",
+            "full_044",
+            "full_051",
+            "full_053",
+            "full_054",
+            "full_055"
+          ]
+        },
+        "i_to_c": {
+          "count": 6,
+          "case_ids": [
+            "full_020",
+            "full_037",
+            "full_049",
+            "full_050",
+            "full_059",
+            "full_060"
+          ]
+        },
+        "net_delta": -5,
+        "mcnemar_p_value": 0.332306
+      },
+      "tr_vs_tr_distractor": {
+        "n_paired": 64,
+        "c_to_c": 4,
+        "i_to_i": 49,
+        "c_to_i": {
+          "count": 7,
+          "case_ids": [
+            "full_012",
+            "full_034",
+            "full_037",
+            "full_040",
+            "full_046",
+            "full_049",
+            "full_059"
+          ]
+        },
+        "i_to_c": {
+          "count": 4,
+          "case_ids": [
+            "full_024",
+            "full_026",
+            "full_045",
+            "full_053"
+          ]
+        },
+        "net_delta": -3,
+        "mcnemar_p_value": 0.548828
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "en_vs_tr": {
+        "n_paired": 64,
+        "c_to_c": 58,
+        "i_to_i": 0,
+        "c_to_i": {
+          "count": 5,
+          "case_ids": [
+            "full_004",
+            "full_006",
+            "full_016",
+            "full_041",
+            "full_051"
+          ]
+        },
+        "i_to_c": {
+          "count": 1,
+          "case_ids": [
+            "full_042"
+          ]
+        },
+        "net_delta": -4,
+        "mcnemar_p_value": 0.21875
+      },
+      "tr_vs_tr_distractor": {
+        "n_paired": 64,
+        "c_to_c": 59,
+        "i_to_i": 1,
+        "c_to_i": {
+          "count": 0,
+          "case_ids": []
+        },
+        "i_to_c": {
+          "count": 4,
+          "case_ids": [
+            "full_004",
+            "full_006",
+            "full_041",
+            "full_051"
+          ]
+        },
+        "net_delta": 4,
+        "mcnemar_p_value": 0.125
+      }
+    }
+  },
+  "error_cluster_counts": {
+    "cosmos-turkish-llama-8b-dpo || en_standard": {
+      "axis_inversion": 12,
+      "diagonal_drop": 21,
+      "invalid_format": 4,
+      "multi_hop_drift": 11
+    },
+    "cosmos-turkish-llama-8b-dpo || tr_distractor": {
+      "distractor_confusion": 34,
+      "diagonal_drop": 9,
+      "multi_hop_drift": 3,
+      "axis_inversion": 7,
+      "invalid_format": 3
+    },
+    "cosmos-turkish-llama-8b-dpo || tr_standard": {
+      "diagonal_drop": 22,
+      "multi_hop_drift": 13,
+      "axis_inversion": 15,
+      "invalid_format": 3
+    },
+    "gemini-3.1-flash-lite || en_standard": {
+      "diagonal_drop": 1
+    },
+    "gemini-3.1-flash-lite || tr_distractor": {
+      "diagonal_drop": 1
+    },
+    "gemini-3.1-flash-lite || tr_standard": {
+      "diagonal_drop": 5
+    }
+  }
+}

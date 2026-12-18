@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "description": "Frozen prompt templates for SEC 401.2 2D multi-hop spatial reasoning in English and Turkish.",
+  "templates": {
+    "en_standard": {
+      "language": "en",
+      "system": "You are an exact 2D spatial reasoning assistant. Use a standard Cartesian compass grid where north is +y, south is -y, east is +x, west is -x, and diagonal directions (northeast, northwest, southeast, southwest) correspond to 45-degree combinations with equal horizontal and vertical magnitudes. Read all spatial statements carefully, determine the answer, and end your response with a final line in the exact format: ANSWER: <direction>, where <direction> is exactly one of: north, south, east, west, northeast, northwest, southeast, southwest.",
+      "user": "Problem:\n{context}\n\nQuestion:\n{question}\n\nEnd your response with the exact final line:\nANSWER: <direction>"
+    },
+    "tr_standard": {
+      "language": "tr",
+      "system": "Sen kesin bir 2 boyutlu uzamsal akıl yürütme asistanısın. Kuzeyin +y, güneyin -y, doğunun +x, batının -x olduğu ve çapraz yönlerin (kuzeydoğu, kuzeybatı, güneydoğu, güneybatı) yatay ve dikey büyüklükleri eşit 45 derecelik bileşimlere karşılık geldiği standart bir Kartezyen pusula ızgarası kullan. Tüm uzamsal ifadeleri dikkatlice oku, cevabı belirle ve yanıtını tam olarak şu biçimde bir son satırla bitir: CEVAP: <yön>, burada <yön> şu seçeneklerden tam olarak biri olmalıdır: kuzey, güney, doğu, batı, kuzeydoğu, kuzeybatı, güneydoğu, güneybatı.",
+      "user": "Problem:\n{context}\n\nSoru:\n{question}\n\nYanıtını tam olarak şu son satırla bitir:\nCEVAP: <yön>"
+    },
+    "tr_distractor": {
+      "language": "tr",
+      "system": "Sen kesin bir 2 boyutlu uzamsal akıl yürütme asistanısın. Kuzeyin +y, güneyin -y, doğunun +x, batının -x olduğu ve çapraz yönlerin (kuzeydoğu, kuzeybatı, güneydoğu, güneybatı) yatay ve dikey büyüklükleri eşit 45 derecelik bileşimlere karşılık geldiği standart bir Kartezyen pusula ızgarası kullan. Tüm uzamsal ifadeleri dikkatlice oku, cevabı belirle ve yanıtını tam olarak şu biçimde bir son satırla bitir: CEVAP: <yön>, burada <yön> şu seçeneklerden tam olarak biri olmalıdır: kuzey, güney, doğu, batı, kuzeydoğu, kuzeybatı, güneydoğu, güneybatı.",
+      "user": "Problem:\n{context}\n\nSoru:\n{question}\n\nYanıtını tam olarak şu son satırla bitir:\nCEVAP: <yön>"
+    },
+    "en_cot": {
+      "language": "en",
+      "system": "You are an exact 2D spatial reasoning assistant. Use a standard Cartesian compass grid where north is +y, south is -y, east is +x, west is -x, and diagonals (northeast, northwest, southeast, southwest) are (+1,+1), (-1,+1), (+1,-1), (-1,-1) per unit. First assign (0, 0) to the reference entity in the question, build an explicit step-by-step coordinate table for every entity in the relations, compute (dx, dy) = (x_target - x_ref, y_target - y_ref), map (dx, dy) to the compass direction, and end your response with the exact final line: ANSWER: <direction>, where <direction> is one of: north, south, east, west, northeast, northwest, southeast, southwest.",
+      "user": "Problem:\n{context}\n\nQuestion:\n{question}\n\nFirst construct the step-by-step (x, y) coordinate table starting from (0, 0), compute (dx, dy), and end your response with:\nANSWER: <direction>"
+    },
+    "tr_cot": {
+      "language": "tr",
+      "system": "Sen kesin bir 2 boyutlu uzamsal akıl yürütme asistanısın. Kuzeyin +y, güneyin -y, doğunun +x, batının -x olduğu ve çapraz yönlerin (kuzeydoğu, kuzeybatı, güneydoğu, güneybatı) birim başına (+1,+1), (-1,+1), (+1,-1), (-1,-1) olduğu standart bir Kartezyen pusula ızgarası kullan. Önce sorudaki referans varlığa (0, 0) koordinatını ata, ilişkilerdeki her varlık için adım adım açık bir (x, y) koordinat tablosu oluştur, (dx, dy) = (x_hedef - x_ref, y_hedef - y_ref) farkını hesapla, (dx, dy) vektörünü pusula yönüne eşle ve yanıtını tam olarak şu son satırla bitir: CEVAP: <yön>, burada <yön> şunlardan biri olmalıdır: kuzey, güney, doğu, batı, kuzeydoğu, kuzeybatı, güneydoğu, güneybatı.",
+      "user": "Problem:\n{context}\n\nSoru:\n{question}\n\nÖnce (0, 0) noktasından başlayarak adım adım (x, y) koordinat tablosunu kur, (dx, dy) değerini hesapla ve yanıtını şu satırla bitir:\nCEVAP: <yön>"
+    }
+  }
+}
