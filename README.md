@@ -70,7 +70,7 @@ Prompt templates are frozen at version `1.0.0`. Both languages define the same C
 
 ## 5. Results & Error Analysis
 
-All results below are computed directly from unedited raw model outputs in `results/raw_responses/` via `python3 src/analyze.py --split full` (full machine-readable output in [results/summary.json](results/summary.json), [results/summary.md](results/summary.md), and [results/error_analysis.md](results/error_analysis.md)).
+All results below are computed directly from unedited raw model outputs in `results/raw_responses/` via `python3 src/analyze.py --split full` (full row-level and aggregate outputs in [results/scored_results.csv](results/scored_results.csv), [results/summary.json](results/summary.json), [results/summary.md](results/summary.md), and [results/error_analysis.md](results/error_analysis.md)).
 
 ### 5.1 Condition Accuracy Summary ($N = 64$ Balanced Cases)
 
@@ -122,7 +122,7 @@ All results below are computed directly from unedited raw model outputs in `resu
 
 **Key Empirical Findings:**
 1. **Language Shift (`en_standard` → `tr_standard`):** Both models exhibit an accuracy drop when moving from English to semantically matched Turkish: `cosmos-turkish-llama-8b-dpo` drops by `-7.81` pp (`25.00% → 17.19%`, 11 C→I vs. 6 I→C) despite Turkish DPO adaptation, and `gemini-3.1-flash-lite` drops by `-6.25` pp (`98.44% → 92.19%`, 5 C→I vs. 1 I→C).
-2. **Distractor Sensitivity (`tr_standard` → `tr_distractor`):** Adding 2 irrelevant spatial statements pushes `cosmos-turkish-llama-8b-dpo` down to the exact `12.50%` majority-class baseline (`8/64`), with `34/56` errors classified as `distractor_confusion` and severe directional mode collapse toward `NE`/`SE` (zero `N` or `W` predictions in Turkish).
+2. **Distractor Sensitivity (`tr_standard` → `tr_distractor`):** Adding 2 irrelevant spatial statements pushes `cosmos-turkish-llama-8b-dpo` down to the exact `12.50%` majority-class baseline (`8/64`), with `34/56` errors classified as `distractor_confusion` and severe directional mode collapse toward `NE`/`SE` (`0` `N` or `W` predictions in `tr_standard`, where `NE+SE = 38/64 = 59.4%`; `0` `N` or `S` predictions in `tr_distractor`, where `NE+SE = 41/64 = 64.1%`).
 3. **Metric-Interpretation Sensitivity in `gemini-3.1-flash-lite`:** All 7 total errors across all 192 Gemini calls fall into `diagonal_drop` (specifically, cardinal targets shifted to an adjacent diagonal). Inspecting raw traces (e.g., `full_004` in [results/error_analysis.md](results/error_analysis.md)) reveals that in `tr_standard`, Gemini occasionally normalized diagonal steps using Euclidean unit vectors ($\pm\sqrt{2}/2 \approx \pm 0.707$) instead of integer Chebyshev grid steps ($\pm 1, \pm 1$), producing slight off-axis residuals (e.g., `x = +0.293, y = +1.707 → kuzeydoğu`). In `tr_distractor`, Gemini consistently defaulted to integer grid coordinates on 4 of those 5 cases (`I→C = 4`, `C→I = 0`), recovering to `98.44%`.
 4. **Format Adherence:** `gemini-3.1-flash-lite` achieved `0` invalid responses across all 192 prompts, whereas `cosmos-turkish-llama-8b-dpo` produced `10` invalid outputs (`4` EN, `3` TR, `3` TR+Distractor), primarily emitting out-of-set 16-wind directions (e.g., `south-southeast`) or dual labels (`east, south`).
 
@@ -144,10 +144,10 @@ To evaluate whether explicit coordinate tracking mitigates multi-hop drift and d
 ## 8. References
 
 1. Shi, Z., Zhang, Q., & Lipani, A. (2022). *StepGame: A New Benchmark for Robust Multi-Hop Spatial Reasoning in Texts.* AAAI.
-2. Li, F., et al. *DecompSR: Decomposed Multi-Hop Spatial Reasoning with Explicit State Tracking.*
-3. Zhang, Y., et al. *COMFORT: Cross-Lingual and Frame-of-Reference Evaluation of Spatial Reasoning in LLMs.*
-4. *SpaRC & SpaRP: Structured Benchmarks for 2D Spatial Relation Composition and Reasoning.*
-5. *SpatialPrompt: Coordinate-Guided Prompting for Multi-Hop Spatial Reasoning in Language Models.*
+2. McPheat, L., Kaur, N., Blackwell, R. E., Russo, A., Cohn, A. G., & Madhyastha, P. (2025/2026). *DecompSR: A Dataset for Decomposed Analyses of Compositional Multihop Spatial Reasoning.* TMLR / arXiv.
+3. Zhang, Z., Ma, Z., et al. (2024/2025). *COMFORT: Consistent Multilingual Frame of Reference Test.* ICLR 2025 / arXiv.
+4. Rizvi, M. I., Zhu, X., & Gurevych, I. (2024). *SpaRC and SpaRP: Spatial Reasoning Characterization and Path Generation for Understanding Spatial Reasoning Capability of Large Language Models.* ACL 2024.
+5. Liao, A., et al. (2024). *Reasoning Paths with Reference Objects Elicit Quantitative Spatial Reasoning in Large Vision-Language Models (SpatialPrompt).* arXiv.
 
 ---
 

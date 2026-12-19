@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 import json
 from pathlib import Path
 import re
@@ -576,8 +577,9 @@ def analyze_results(
                 )
         paired_transitions[m_slug] = comps
 
-    # Error clustering
+    # Error clustering + row-level scored results export
     error_records: list[dict[str, Any]] = []
+    scored_rows: list[dict[str, Any]] = []
     cluster_counts: dict[str, dict[str, int]] = {}
     for m_slug, runs in sorted(model_runs.items()):
         tr_std_map = (
@@ -594,19 +596,55 @@ def analyze_results(
             counts: Counter[str] = Counter()
             ref_map = tr_cot_map if cond == "tr_distractor_cot" else tr_std_map
             for it in s["items"]:
-                if it["score"] == 1:
-                    continue
-                cluster = classify_error(it, tr_standard_items_by_id=ref_map)
-                counts[cluster] += 1
-                error_records.append(
+                cluster: str | None = None
+                if it["score"] != 1:
+                    cluster = classify_error(it, tr_standard_items_by_id=ref_map)
+                    counts[cluster] += 1
+                    error_records.append(
+                        {
+                            **it,
+                            "model": model_names[m_slug],
+                            "condition": cond,
+                            "cluster": cluster,
+                        }
+                    )
+                scored_rows.append(
                     {
-                        **it,
+                        "case_id": it["case_id"],
                         "model": model_names[m_slug],
                         "condition": cond,
-                        "cluster": cluster,
+                        "language": it["language"],
+                        "num_hops": it.get("num_hops"),
+                        "gold_code": it["gold_code"],
+                        "predicted_code": it["predicted_code"] or "",
+                        "status": it["status"],
+                        "score": it["score"],
+                        "invalid_reason": it.get("invalid_reason") or "",
+                        "error_cluster": cluster or "",
                     }
                 )
             cluster_counts[f"{model_names[m_slug]} || {cond}"] = dict(counts)
+
+    scored_csv_path = output_dir / "scored_results.csv"
+    with scored_csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(
+            fh,
+            fieldnames=[
+                "case_id",
+                "model",
+                "condition",
+                "language",
+                "num_hops",
+                "gold_code",
+                "predicted_code",
+                "status",
+                "score",
+                "invalid_reason",
+                "error_cluster",
+            ],
+        )
+        writer.writeheader()
+        writer.writerows(scored_rows)
 
     summary_data = {
         "models": model_names,

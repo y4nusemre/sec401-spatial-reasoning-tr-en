@@ -22,3 +22,6 @@ env/
 *.mkv
 .DS_Store
 Thumbs.db
+
+# Local presentation & OBS production kit (excluded from public repo)
+presentation_kit/
