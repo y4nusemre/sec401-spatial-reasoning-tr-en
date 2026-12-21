@@ -3,6 +3,7 @@
 **Course:** SEC 401.2 Artificial Intelligence — LLM Reasoning in Turkish and English  
 **Institution:** Alanya Alaaddin Keykubat University (ALKU), Department of Computer Engineering  
 **Group Members:** Yunus Emre Dinç (`210254095`), Ümit Duran (`210254062`)  
+**Presentation Video:** https://drive.google.com/file/d/1JWnxR9qn10Ges8rhFxP7NVCKwE1tjbeK/view?usp=sharing  
 
 ---
 
