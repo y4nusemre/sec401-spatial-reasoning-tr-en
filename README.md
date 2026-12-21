@@ -19,10 +19,10 @@ To isolate language and distractor effects without confounding dataset artifacts
 ## 2. Related Work
 
 - **StepGame** (Shi et al., 2022) introduced multi-hop 2D grid relational reasoning benchmarks and demonstrated that accuracy degrades sharply as hop count increases or irrelevant distractor statements are interleaved.
-- **DecompSR** showed that decomposing multi-hop spatial problems into step-by-step intermediate state updates improves compositional consistency over direct end-to-end answering.
-- **COMFORT** analyzed spatial frame-of-reference consistency and cross-lingual disparities in spatial relation understanding.
-- **SpaRC** and **SpaRP** further formalized structured 2D spatial reasoning evaluation protocols with balanced directional coverage and controlled relational complexity.
-- **SpatialPrompt** explored structured prompting interventions (such as explicit coordinate tracking) to stabilize multi-step geometric inference without altering underlying task geometry.
+- **DecompSR** (McPheat et al., 2025) introduced a provably correct benchmark dataset and generation framework for decomposed analyses of compositional multi-hop spatial reasoning.
+- **COMFORT** (Zhang et al., 2025) evaluates spatial frames of reference under ambiguities in vision-language models (VLMs), analyzing how models represent and disambiguate spatial perspectives.
+- **SpaRC and SpaRP** (Rizvi et al., 2024) formalized spatial reasoning characterization and path generation protocols to evaluate structured 2D spatial reasoning capabilities of large language models.
+- **SpatialPrompt** (Liao et al., 2024) proposed a prompting technique leveraging reference objects and reasoning paths to elicit quantitative spatial reasoning in large vision-language models (VLMs).
 
 Building on these works, our study implements a strictly unambiguous, solver-verified 2D directional test suite with matched Turkish and English surface realizations and paired case-level flip analysis.
 
@@ -91,7 +91,7 @@ All results below are computed directly from unedited raw model outputs in `resu
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `cosmos-turkish-llama-8b-dpo` | `en_standard` | 1/8 | 2/8 | 3/8 | 2/8 | 3/8 | 0/8 | 3/8 | 2/8 |
 | `cosmos-turkish-llama-8b-dpo` | `tr_standard` | 0/8 | 0/8 | 1/8 | 0/8 | 3/8 | 0/8 | 5/8 | 2/8 |
-| `cosmos-turkish-llama-8b-dpo` | `tr_distractor` | 0/8 | 0/8 | 1/8 | 0/8 | 2/8 | 1/8 | 4/8 | 1/8 |
+| `cosmos-turkish-llama-8b-dpo` | `tr_distractor` | 0/8 | 0/8 | 0/8 | 0/8 | 2/8 | 1/8 | 4/8 | 1/8 |
 | `gemini-3.1-flash-lite` | `en_standard` | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
 | `gemini-3.1-flash-lite` | `tr_standard` | 6/8 | 7/8 | 8/8 | 6/8 | 8/8 | 8/8 | 8/8 | 8/8 |
 | `gemini-3.1-flash-lite` | `tr_distractor` | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
@@ -143,11 +143,11 @@ To evaluate whether explicit coordinate tracking mitigates multi-hop drift and d
 
 ## 8. References
 
-1. Shi, Z., Zhang, Q., & Lipani, A. (2022). *StepGame: A New Benchmark for Robust Multi-Hop Spatial Reasoning in Texts.* AAAI.
-2. McPheat, L., Kaur, N., Blackwell, R. E., Russo, A., Cohn, A. G., & Madhyastha, P. (2025/2026). *DecompSR: A Dataset for Decomposed Analyses of Compositional Multihop Spatial Reasoning.* TMLR / arXiv.
-3. Zhang, Z., Ma, Z., et al. (2024/2025). *COMFORT: Consistent Multilingual Frame of Reference Test.* ICLR 2025 / arXiv.
-4. Rizvi, M. I., Zhu, X., & Gurevych, I. (2024). *SpaRC and SpaRP: Spatial Reasoning Characterization and Path Generation for Understanding Spatial Reasoning Capability of Large Language Models.* ACL 2024.
-5. Liao, A., et al. (2024). *Reasoning Paths with Reference Objects Elicit Quantitative Spatial Reasoning in Large Vision-Language Models (SpatialPrompt).* arXiv.
+1. Shi, Z., Zhang, Q., & Lipani, A. (2022). *StepGame: A New Benchmark for Robust Multi-Hop Spatial Reasoning in Texts.* AAAI 2022.
+2. McPheat, L., Kaur, N., Blackwell, R., Russo, A., Cohn, A. G., & Madhyastha, P. (2025). *DecompSR: A dataset for decomposed analyses of compositional multihop spatial reasoning.* arXiv:2511.02627.
+3. Zhang, Z., Hu, F., Lee, J., Shi, F., Kordjamshidi, P., Chai, J., & Ma, Z. (2025). *Do Vision-Language Models Represent Space and How? Evaluating Spatial Frame of Reference Under Ambiguities.* ICLR 2025 Oral, arXiv:2410.17385.
+4. Rizvi, M. I. H., Zhu, X., & Gurevych, I. (2024). *SpaRC and SpaRP: Spatial Reasoning Characterization and Path Generation for Understanding Spatial Reasoning Capability of Large Language Models.* ACL 2024, arXiv:2406.04566.
+5. Liao, Y.-H., Mahmood, R., Fidler, S., & Acuna, D. (2024). *Reasoning Paths with Reference Objects Elicit Quantitative Spatial Reasoning in Large Vision-Language Models.* EMNLP 2024, arXiv:2409.09788.
 
 ---
 
@@ -185,4 +185,4 @@ python3 -m src.analyze --split full
 
 ## 10. AI Assistant Usage Statement
 
-An AI coding assistant was used during repository development to scaffold the deterministic dataset generator, unit tests, Unicode-safe scoring pipeline, API evaluation runner, and analysis/plotting scripts. All geometric rules, prompt templates, test assertions, and evaluation logic were verified locally via `pytest` and deterministic solver checks. Ground-truth answers are generated exclusively by rule-based code (`src/solver.py`), and all reported experimental metrics come solely from unedited raw model responses executed via `src/run_eval.py`.
+An AI coding assistant was used during repository development to scaffold the deterministic dataset generator, unit tests, Unicode-safe scoring pipeline, API evaluation runner, and analysis/plotting scripts. AI assistance was also used for English language editing and formatting of this README, while all code logic, experimental executions, metrics, and literature references were verified by the group. Ground-truth answers are generated exclusively by rule-based code (`src/solver.py`), and all reported experimental metrics come solely from unedited raw model responses executed via `src/run_eval.py`.
