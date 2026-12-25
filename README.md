@@ -38,9 +38,9 @@ Every base case stores structured entities, integer `(x, y)` coordinates, a `rel
 3. Enforces **strict alignment**: the final displacement `(dx, dy)` between `target` and `reference` must satisfy `dx == 0`, `dy == 0`, or `abs(dx) == abs(dy)`, eliminating all geometric ambiguity across the 8 compass directions (`N, S, E, W, NE, NW, SE, SW`).
 
 ### 3.2 Matched Dataset Construction (`src/generate_dataset.py`)
-Using fixed random seed (`seed=42`), the generator constructs:
-- **Pilot Split (`data/pilot/`):** 8 base cases (1 per compass direction; 3–5 hops).
-- **Full Fixed Test Set (`data/full/`):** 64 base cases, strictly balanced with **8 cases per compass direction** (3 three-hop, 3 four-hop, and 2 five-hop cases per direction), yielding an exact **12.5% majority-class baseline**.
+Using deterministic fixed random seeds (`pilot: seed=42`; `full: seed=1042`, derived via `base_seed + 1000` so the two splits remain disjoint), the generator constructs:
+- **Pilot Split (`data/pilot/`, `seed=42`):** 8 base cases (1 per compass direction; 3–5 hops).
+- **Full Fixed Test Set (`data/full/`, `seed=1042`):** 64 base cases, strictly balanced with **8 cases per compass direction** (3 three-hop, 3 four-hop, and 2 five-hop cases per direction), yielding an exact **12.5% majority-class baseline**.
 
 Each base case is rendered into three matched JSONL conditions using identical culturally neutral entity names (`Ali, Ayşe, Can, Deniz, Ece, Kaan, Mert, Zeynep, Bora, Elif, Okan, Seda`):
 1. **`en_standard`:** Standard English statements (`"<Subject> is 1 unit <dir> of <Reference>."`).
@@ -131,7 +131,7 @@ All results below are computed directly from unedited raw model outputs in `resu
 
 ## 6. Optional Improvement Study (`--cot`)
 
-To evaluate whether explicit coordinate tracking mitigates multi-hop drift and distractor confusion, `src/run_eval.py` provides an optional `--cot` flag using frozen `en_cot` / `tr_cot` templates on the **exact same unchanged 64 base cases**. These templates instruct the model to anchor the reference entity at `(0, 0)`, build an explicit `(x, y)` coordinate table step by step, and compute `(dx, dy)` before emitting the final `ANSWER:` / `CEVAP:` line. `src/analyze.py` automatically computes paired `standard` vs. `cot` transitions when `_cot` outputs are present.
+The optional improvement study was **not** executed as part of the main experiment reported above (all main results in Section 5 come from the frozen zero-shot templates). However, to support reproducible follow-up investigation into whether explicit coordinate tracking mitigates multi-hop drift and distractor confusion, `src/run_eval.py` includes a ready-to-run `--cot` flag using frozen `en_cot` / `tr_cot` templates on the **exact same unchanged 64 base cases**. These templates instruct the model to anchor the reference entity at `(0, 0)`, build an explicit `(x, y)` coordinate table step by step, and compute `(dx, dy)` before emitting the final `ANSWER:` / `CEVAP:` line, and `src/analyze.py` automatically computes paired `standard` vs. `cot` transitions whenever `_cot` outputs are generated.
 
 ---
 
